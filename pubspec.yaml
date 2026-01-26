@@ -16,7 +16,7 @@ dependencies:
   dart_shp: ^1.2.0+1
   dart_jts: ^0.3.0+1
   dart_hydrologis_utils: ^0.8.3+1
-  flutter_map: ^8.2.2
+  flutter_map: ^4.0.0
 
 dev_dependencies:
   flutter_test:
