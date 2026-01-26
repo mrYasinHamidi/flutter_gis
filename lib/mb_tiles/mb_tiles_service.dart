@@ -96,7 +96,60 @@ class MbTilesService {
     return null;
   }
 
+  Future<MbTilesMetadata> getMetadata() async {
+    if (_db == null || !_db!.isOpen) return MbTilesMetadata();
+
+    double? minZoom;
+    double? maxZoom;
+    LatLng? center;
+
+    try {
+      // Query all metadata at once
+      final List<Map<String, dynamic>> rows = await _db!.query('metadata');
+
+      // Convert list to a Map for easier lookup
+      final Map<String, String> metaMap = {for (var row in rows) row['name']: row['value'].toString()};
+
+      // Parse Zoom Levels
+      if (metaMap.containsKey('minzoom')) {
+        minZoom = double.tryParse(metaMap['minzoom']!);
+      }
+      if (metaMap.containsKey('maxzoom')) {
+        maxZoom = double.tryParse(metaMap['maxzoom']!);
+      }
+
+      // Parse Center/Bounds (Reusing logic from previous step)
+      if (metaMap.containsKey('bounds')) {
+        final parts = metaMap['bounds']!.split(',');
+        if (parts.length == 4) {
+          double minLat = double.parse(parts[1].trim());
+          double maxLat = double.parse(parts[3].trim());
+          double minLon = double.parse(parts[0].trim());
+          double maxLon = double.parse(parts[2].trim());
+          center = LatLng((minLat + maxLat) / 2, (minLon + maxLon) / 2);
+        }
+      } else if (metaMap.containsKey('center')) {
+        final parts = metaMap['center']!.split(',');
+        if (parts.length >= 2) {
+          center = LatLng(double.parse(parts[1].trim()), double.parse(parts[0].trim()));
+        }
+      }
+    } catch (e) {
+      print("Error reading metadata: $e");
+    }
+
+    return MbTilesMetadata(center: center, minZoom: minZoom, maxZoom: maxZoom);
+  }
+
   Future<void> dispose() async {
     await _db?.close();
   }
+}
+
+class MbTilesMetadata {
+  final LatLng? center;
+  final double? minZoom;
+  final double? maxZoom;
+
+  MbTilesMetadata({this.center, this.minZoom, this.maxZoom});
 }
