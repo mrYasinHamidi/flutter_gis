@@ -17,6 +17,7 @@ dependencies:
   dart_jts: ^0.3.0+1
   dart_hydrologis_utils: ^0.8.3+1
   flutter_map: ^4.0.0
+  sqlite3_flutter_libs: ^0.5.41
 
 dev_dependencies:
   flutter_test:
