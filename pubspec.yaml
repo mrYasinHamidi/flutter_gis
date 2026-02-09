@@ -1,23 +1,30 @@
 name: flutter_gis
 description: "A new Flutter package project."
 version: 0.0.2
-homepage:
 
 environment:
-  sdk: ^3.0.5
-  flutter: ">=1.17.0"
+  sdk: ^3.10.8
+  flutter: ">=3.0.0"
 
 dependencies:
+  dart_hydrologis_utils: ^0.8.3+1
+  dart_jts: ^0.3.0+1
+  dart_shp: ^1.2.0+1
   flutter:
     sdk: flutter
-  sqflite: ^2.3.2
-  sqflite_common_ffi: ^2.3.0+4
+  flutter_map: ^8.2.2
   shapefile: ^1.0.1
-  dart_shp: ^1.2.0+1
-  dart_jts: ^0.3.0+1
-  dart_hydrologis_utils: ^0.8.3+1
-  flutter_map: ^4.0.0
+  sqflite: ^2.4.2
+  sqflite_common_ffi: ^2.4.0+2
   sqlite3_flutter_libs: ^0.5.41
+#  sqflite: ^2.3.2
+#  sqflite_common_ffi: ^2.3.0+4
+#  shapefile: ^1.0.1
+#  dart_shp: ^1.2.0+1
+#  dart_jts: ^0.3.0+1
+#  dart_hydrologis_utils: ^0.8.3+1
+#  flutter_map: ^4.0.0
+#  sqlite3_flutter_libs: ^0.5.41
 
 dev_dependencies:
   flutter_test:
